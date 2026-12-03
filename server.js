@@ -7,6 +7,9 @@ import adminRoutes from './routes/admin.routes.js'
 import registerRoutes from './routes/register.routes.js'
 import organisationRoutes from './routes/organisation.routes.js'
 import { apiLimiter } from './middleware/rateLimit.js'
+import holdRoutes from './routes/hold.routes.js'
+import staffRoutes from './routes/staff.routes.js'
+import stockRoutes from './routes/stock.routes.js'
 
 const app = express()
 app.set('trust proxy', 1)
@@ -20,6 +23,10 @@ app.use('/api/auth', authRoutes)
 app.use('/api/register', registerRoutes)
 app.use('/api/admin', adminRoutes)
 app.use('/api/organisation', organisationRoutes)
+app.use('/api/holds', holdRoutes)
+app.use('/api/staff', staffRoutes)
+app.use('/api/stock', stockRoutes)
+
 
 // Catch-all so errors always come back as JSON
 app.use((err, req, res, next) => {

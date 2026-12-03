@@ -19,6 +19,8 @@ const userSchema = new mongoose.Schema(
       required: true,
       enum: ['platform_admin', 'org_admin', 'org_staff'],
     },
+    failedLogins: { type: Number, default: 0 },
+    lockUntil: { type: Date, default: null },
     // null for platform admins (MedVault's own reviewers)
     organisation: { type: mongoose.Schema.Types.ObjectId, ref: 'Organisation', default: null },
   },

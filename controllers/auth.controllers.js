@@ -10,8 +10,29 @@ export async function login(req, res) {
     }
 
     const user = await User.findOne({ email: email.trim().toLowerCase() })
+
+    if (user?.lockUntil && user.lockUntil > new Date()) {
+      return res.status(429).json({ message: 'Account locked for 15 minutes after 5 failed attempts. Try again later.' })
+    }
+
     const ok = user && (await bcrypt.compare(password, user.password))
-    if (!ok) return res.status(401).json({ message: 'Invalid email or password' })
+    if (!ok) {
+      if (user) {
+        user.failedLogins += 1
+        if (user.failedLogins >= 5) {
+          user.lockUntil = new Date(Date.now() + 15 * 60 * 1000)
+          user.failedLogins = 0
+        }
+        await user.save()
+      }
+      return res.status(401).json({ message: 'Incorrect email or password. After 5 failed attempts the account is locked for 15 minutes.' })
+    }
+
+    if (user.failedLogins || user.lockUntil) {
+      user.failedLogins = 0
+      user.lockUntil = null
+      await user.save()
+    }
 
     setAuthCookie(res, user)
     res.json(publicUser(user))
