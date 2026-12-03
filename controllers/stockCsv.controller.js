@@ -1,5 +1,5 @@
 import { parse } from 'csv-parse/sync'
-import StockItem from '../models/StockItem.js'
+import StockItem from '../models/stockItem.model.js'
 
 const COLUMNS = ['genericName', 'brandName', 'strength', 'form', 'nafdacNumber', 'batchExpiry', 'quantity', 'priceNaira']
 const MAX_ROWS = 1000

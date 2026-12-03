@@ -3,7 +3,7 @@ import { listStock, addStock, updateStock, removeStock, confirmAll } from '../co
 import { template, previewCsv, importCsv } from '../controllers/stockCsv.controller.js'
 import { handleCsvUpload } from '../middleware/upload.js'
 import { requireAuth, requireRole } from '../middleware/auth.middleware.js'
-import { requireApprovedPharmacy } from '../middleware/approvedPharmacy.js'
+import { requireApprovedPharmacy } from '../middleware/approvedPharmacy.middleware.js'
 
 const router = Router()
 

@@ -10,12 +10,17 @@ import { apiLimiter } from './middleware/rateLimit.js'
 import holdRoutes from './routes/hold.routes.js'
 import staffRoutes from './routes/staff.routes.js'
 import stockRoutes from './routes/stock.routes.js'
+import cors from 'cors'
 
 const app = express()
 app.set('trust proxy', 1)
 app.use(express.json())
 app.use(cookieParser())
 
+app.use(cors({
+
+    origin: process.env.FRONTEND_URL, credentials:true
+}))
 
 app.get('/api/health', (req, res) => res.json({ ok: true }))
 app.use('/api', apiLimiter)
