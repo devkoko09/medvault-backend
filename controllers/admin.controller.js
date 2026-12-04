@@ -40,6 +40,7 @@ export async function getOrganisation(req, res) {
     const org = await Organisation.findById(id)
       .populate('reviewedBy', 'name')
       .select('-documents.fileId')
+      lean()
 
     if (!org) return res.status(404).json({ message: 'Organisation not found' })
 
